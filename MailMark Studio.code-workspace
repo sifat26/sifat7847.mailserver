@@ -1,0 +1,53 @@
+{
+  "folders": [
+    { "path": "." }
+  ],
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Develop MailMark Studio",
+        "type": "npm",
+        "script": "dev",
+        "isBackground": true,
+        "problemMatcher": []
+      },
+      {
+        "label": "Build MailMark Studio",
+        "type": "npm",
+        "script": "build",
+        "group": { "kind": "build", "isDefault": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Typecheck MailMark Studio",
+        "type": "npm",
+        "script": "typecheck",
+        "problemMatcher": ["$tsc"]
+      },
+      {
+        "label": "Test MailMark Studio",
+        "type": "npm",
+        "script": "test",
+        "group": { "kind": "test", "isDefault": true },
+        "problemMatcher": []
+      }
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Debug MailMark Studio",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder}\\node_modules\\next\\dist\\bin\\next",
+        "args": ["dev"],
+        "cwd": "${workspaceFolder}",
+        "console": "integratedTerminal",
+        "skipFiles": ["<node_internals>/**"],
+        "serverReadyAction": { "pattern": "Local:\\s+(https?://\\S+)", "uriFormat": "%s", "action": "openExternally" }
+      }
+    ]
+  }
+}

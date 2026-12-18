@@ -1,2 +1,13 @@
 .env
+.env.*
+!.env.example
 .vercel
+node_modules/
+data/shares.json
+*.log
+*.bak
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.neon
